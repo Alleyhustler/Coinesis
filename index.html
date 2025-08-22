@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIXEL DIAGNOSIS: COINESIS</title>
+    <style>
+        /* Font face definition */
+        @font-face {
+            font-family: 'Pers';
+            src: url('pers.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Pixel-perfect base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+
+        body {
+            background: linear-gradient(45deg, #f0f0f0 0%, #ffffff 50%, #f8f8f8 100%);
+            color: #000000;
+            font-family: 'Courier New', monospace;
+            line-height: 1;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Pixel grid system */
+        .container {
+            width: min(90vw, 400px);
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Enhanced pixel typography */
+         h2, h3, p, .btn {
+            font-size: 16px;
+            line-height: 16px;
+            letter-spacing: 0;
+        }
+
+        h1 {
+            font-family: 'Pers', 'Courier New', monospace;
+            font-weight: normal;
+            margin-bottom: 20px;
+            font-size: 30px;
+            text-transform: uppercase;
+            text-align: center;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #555;
+        }
+
+        /* Enhanced pixel UI elements */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: #ffffff;
+            border: 2px solid #000;
+            padding: 12px 20px;
+            margin: 12px 0;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.1s ease;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #333333 0%, #555555 100%);
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            background: #555555;
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        /* Enhanced pixel logo */
+        .logo {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 24px;
+            display: block;
+            background: url('d.png') no-repeat center/contain;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .logo::after {
+
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 80px;
+            font-family: 'Pers', 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        /* Enhanced pixel progress bar */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #dddddd;
+            margin: 20px 0;
+            border: 2px solid #000;
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #00ff00 0%, #008800 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0px 0px 8px rgba(0,255,0,0.3);
+        }
+
+        /* Enhanced pixel options */
+        .options {
+            margin: 20px 0;
+        }
+
+        .option {
+            border: 3px solid #000000;
+            padding: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.1s ease;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .option:hover {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+        }
+
+        .option:active {
+            background: #cccccc;
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        /* Enhanced pixel panels */
+        .panel {
+            width: 50%;
+            float: left;
+            padding: 20px;
+            height: 100vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.03) 2px,
+                rgba(0,0,0,0.03) 4px
+            );
+            pointer-events: none;
+        }
+
+        .panel:first-child {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+        }
+
+        .panel:last-child {
+            background: linear-gradient(135deg, #f5fff5 0%, #e6ffe6 100%);
+        }
+
+        .panel h3 {
+            margin-bottom: 20px;
+            text-decoration: underline;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #000;
+        }
+
+        /* Enhanced pixel coin */
+        .coin {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+            border: 4px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            box-shadow: 
+                0 0 20px rgba(255,215,0,0.5),
+                inset 0 0 20px rgba(255,255,255,0.3);
+            animation: coinGlow 2s ease-in-out infinite alternate;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Clearfix */
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* Enhanced pixel status bar */
+        .status-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #000000 0%, #333333 100%);
+            color: #ffffff;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 -4px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        /* Screen states */
+        #landing, #assessment, #mirror, #coinInterface {
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        #assessment, #mirror, #coinInterface {
+            display: none;
+        }
+
+        /* Enhanced animations */
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes coinGlow {
+            0% { box-shadow: 0 0 20px rgba(255,215,0,0.5), inset 0 0 20px rgba(255,255,255,0.3); }
+            100% { box-shadow: 0 0 30px rgba(255,215,0,0.8), inset 0 0 30px rgba(255,255,255,0.5); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* Question counter */
+        .question-counter {
+            text-align: center;
+            color: #666;
+            margin-bottom: 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Results styling */
+        #results {
+            text-align: center;
+            padding: 20px;
+            border: 4px solid #000;
+            background: linear-gradient(135deg, #ffecec 0%, #ffe6e6 100%);
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+            margin: 20px 0;
+        }
+
+        #results h2 {
+            color: #cc0000;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        /* Coin interface styling */
+        #coinInterface .container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #coinInterface h2 {
+            margin-bottom: 24px;
+            font-size: 20px;
+            color: #333;
+        }
+
+        /* Responsive improvements */
+        @media (max-width: 480px) {
+            .container {
+                width: 95vw;
+                padding: 16px;
+            }
+            
+            .panel {
+                width: 100%;
+                height: 50vh;
+            }
+            
+            .logo {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .logo::after {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div>COINESIS-PX</div>
+        <div>v2.0.1</div>
+    </div>
+    
+    <!-- Landing Page -->
+    <section id="landing">
+        <div class="container">
+            <div class="logo"></div>
+            <h1>COINESIS </h1>
+            <p>Advanced psychological assessment for crypto addiction syndrome. Symptoms include: compulsive chart checking, imaginary gains, JPEG attachment disorder.</p>
+            <button class="btn" id="beginBtn">INITIATE SCAN</button>
+        </div>
+    </section>
+    
+    <!-- Assessment -->
+    <section id="assessment">
+        <div class="container">
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div id="question1" class="slide-in">
+                <div class="question-counter">Assessment Protocol 1/3</div>
+                <h2>BEHAVIORAL PATTERN ANALYSIS</h2>
+                <p>During a -90% portfolio correction, your primary response mechanism is:</p>
+                <div class="options">
+                    <div class="option" data-value="3">"Diamond hands activated" - increase position</div>
+                    <div class="option" data-value="2">"Temporary market anomaly" - maintain holdings</div>
+                    <div class="option" data-value="1">"Critical error detected" - reassess strategy</div>
+                    <div class="option" data-value="0">"Risk management engaged" - never experienced</div>
+                </div>
+            </div>
+            
+            <div id="question2" style="display: none;">
+                <div class="question-counter">Assessment Protocol 2/3</div>
+                <h2>FOMO RESPONSE EVALUATION</h2>
+                <p>Asset pumps 3000% without your participation. Neural pathway activation:</p>
+                <div class="options">
+                    <div class="option" data-value="3">"Still early phase detected!" - immediate entry</div>
+                    <div class="option" data-value="2">"Psychological defense mode" - rationalize as scam</div>
+                    <div class="option" data-value="1">"Data analysis protocol" - evaluate fundamentals</div>
+                    <div class="option" data-value="0">"Emotional detachment" - indifferent response</div>
+                </div>
+            </div>
+            
+            <div id="question3" style="display: none;">
+                <div class="question-counter">Assessment Protocol 3/3</div>
+                <h2>DECISION FRAMEWORK ANALYSIS</h2>
+                <p>Your primary trading algorithm operates via:</p>
+                <div class="options">
+                    <div class="option" data-value="3">Emotional impulse engine + FOMO acceleration</div>
+                    <div class="option" data-value="2">"Technical analysis" pattern recognition</div>
+                    <div class="option" data-value="1">Systematic entry/exit protocols</div>
+                    <div class="option" data-value="0">Dollar-cost averaging automation only</div>
+                </div>
+            </div>
+            
+            <div id="results" style="display: none;">
+                <h2>DIAGNOSIS COMPLETE</h2>
+                <p><strong>Status:</strong> Severe Coinesis syndrome detected.</p>
+                <p><strong>Prognosis:</strong> Condition appears terminal.</p>
+                <p><strong>Treatment:</strong> Accept and embrace the inevitable.</p>
+                <button class="btn" id="continueBtn">PROCEED TO MIRROR PHASE</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mirror Interface -->
+    <section id="mirror" class="clearfix">
+        <div class="panel">
+            <h3>RATIONAL CORTEX</h3>
+            <p>» "Implement profit-taking protocols"</p>
+            <p>» "Diversification reduces risk"</p>
+            <p>» "Position sizing critical"</p>
+            <p>» "Fundamental analysis required"</p>
+            <p>» "Market cycles are predictable"</p>
+            <p class="blink">» _</p>
+        </div>
+        <div class="panel">
+            <h3>COINESIS OVERRIDE</h3>
+            <p>» "HODL until Valhalla"</p>
+            <p>» "This cycle is different"</p>
+            <p>» "Partnership announcement incoming"</p>
+            <p>» "Utility deployment imminent"</p>
+            <p>» "Number go up technology"</p>
+            <p class="blink">» _</p>
+        </div>
+    </section>
+    
+    <!-- Coin Interface -->
+    <section id="coinInterface">
+        <div class="container">
+            <h2>INTEGRATION PROTOCOL</h2>
+            <p>System diagnosis complete. Ready for tokenization.</p>
+            <div class="coin">$COINESIS</div>
+            <p>Accept your condition. Embrace the inevitable.</p>
+            <button class="btn" id="mintBtn">MINT SOUL TOKEN</button>
+        </div>
+    </section>
+    
+    <script>
+        // Landing to Assessment with animation
+        document.getElementById('beginBtn').addEventListener('click', function() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('assessment').style.display = 'block';
+        });
+        
+        // Assessment logic with enhanced interactions
+        let currentQuestion = 1;
+        let totalScore = 0;
+        const progressBar = document.getElementById('progressBar');
+        
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Disable all options briefly
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                });
+                
+                totalScore += parseInt(this.getAttribute('data-value'));
+                
+                // Add selection feedback
+                this.style.background = 'linear-gradient(135deg, #90EE90 0%, #7CFC00 100%)';
+                
+                setTimeout(() => {
+                    // Hide current question
+                    document.getElementById(`question${currentQuestion}`).style.display = 'none';
+                    
+                    // Show next question or results
+                    currentQuestion++;
+                    if (currentQuestion <= 3) {
+                        const nextQuestion = document.getElementById(`question${currentQuestion}`);
+                        nextQuestion.style.display = 'block';
+                        nextQuestion.classList.add('slide-in');
+                        progressBar.style.width = `${(currentQuestion-1)/3*100}%`;
+                    } else {
+                        document.getElementById('results').style.display = 'block';
+                        document.getElementById('results').classList.add('slide-in');
+                        progressBar.style.width = '100%';
+                    }
+                    
+                    // Re-enable options
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.style.pointerEvents = 'auto';
+                    });
+                }, 500);
+            });
+        });
+        
+        // Results to Mirror with enhanced transition
+        document.getElementById('continueBtn').addEventListener('click', function() {
+            document.getElementById('assessment').style.display = 'none';
+            document.getElementById('mirror').style.display = 'block';
+            
+            // After delay, show coin interface
+            setTimeout(() => {
+                document.getElementById('mirror').style.display = 'none';
+                document.getElementById('coinInterface').style.display = 'block';
+            }, 6000);
+        });
+        
+        // Enhanced mint button
+        document.getElementById('mintBtn').addEventListener('click', function() {
+            this.textContent = 'MINTING...';
+            this.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                alert('🪙 COINESIS TOKEN PERMANENTLY BOUND TO NEURAL PATHWAYS 🪙\n\nCondition: ACCEPTED\nRecovery: IMPOSSIBLE\nStatus: WELCOME TO THE FAMILY');
+                this.textContent = 'TOKEN MINTED';
+                this.style.background = 'linear-gradient(135deg, #32CD32 0%, #228B22 100%)';
+            }, 2000);
+        });
+        
+        // Add some ambient effects
+        setInterval(() => {
+            if (document.getElementById('coinInterface').style.display === 'block') {
+                const coin = document.querySelector('.coin');
+                coin.style.transform = `rotate(${Math.random() * 10 - 5}deg)`;
+                setTimeout(() => {
+                    coin.style.transform = 'rotate(0deg)';
+                }, 100);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
